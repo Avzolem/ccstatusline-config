@@ -41,11 +41,13 @@ configuración? Clona el repo, corre **un comando** y listo:
 ## ✨ Características
 
 ### 📊 Todo lo que importa, de un vistazo
-La barra muestra en una sola línea:
+La barra que traes por defecto muestra en una sola línea:
 
 ```
-📁 ~/mi-proyecto  🦉 Opus 4.8  🧠 42%  💪 high  🌿 main  ⏳ 1h23m
+📁 ~/mi-proyecto  🦉 Opus 4.8  🧠 42%  💪 high  📅 26%  🌿 main  ⏳ 1h23m
 ```
+
+**Métricas activas por defecto:**
 
 | Ícono | Muestra | Color |
 |:-----:|---------|-------|
@@ -53,8 +55,19 @@ La barra muestra en una sola línea:
 | 🦉 | Modelo activo | 🟢 `#79d9a0` |
 | 🧠 | Porcentaje de contexto usado | 🟩 `#7ee787` |
 | 💪 | Nivel de esfuerzo de razonamiento (*thinking effort*) | 🟡 `#e3b341` |
+| 📅 | % de uso semanal (como `/usage`) | 🩵 `#56d4dd` |
 | 🌿 | Rama de git actual (solo dentro de un repo) | 🟣 `#d2a8ff` |
-| ⏳ | Temporizador del bloque de trabajo | ⚪ `#8b949e` |
+| ⏳ | Tiempo restante del bloque de sesión de 5 h | ⚪ `#8b949e` |
+
+**Opcionales** (actívalas con el [selector de métricas](#-elegir-qué-métricas-mostrar)):
+
+| Ícono | Muestra | Color |
+|:-----:|---------|-------|
+| 📊 | % de uso de la sesión actual (como `/usage`) | 🟠 `#f78166` |
+| ⏰ | Fecha/hora de reestablecimiento del límite de sesión | 🟧 `#ffa657` |
+| 🔔 | Fecha/hora de reestablecimiento del límite semanal | 🌸 `#db61a2` |
+
+> Las fechas de reestablecimiento se muestran en tu **hora local**, no en UTC.
 
 ### 🎨 Tema oscuro cuidado
 - Paleta de colores estilo GitHub Dark
@@ -138,9 +151,49 @@ cp ccstatusline-settings.json ~/.config/ccstatusline/settings.json
 
 ## 🎛️ Uso
 
-Una vez instalada, la barra aparece sola debajo de tu terminal de Claude Code. Para
-**personalizarla** (cambiar íconos, colores, orden, separadores, modo powerline…),
-ccstatusline trae un editor interactivo:
+Una vez instalada, la barra aparece sola debajo de tu terminal de Claude Code.
+
+### ✅ Elegir qué métricas mostrar
+
+Este repo incluye un **selector de métricas** propio para prender/apagar cada ícono de
+la barra (directorio, modelo, contexto, esfuerzo, uso de sesión/semanal,
+reestablecimientos, git, temporizador). Ábrelo en tu terminal:
+
+```bash
+./ccstatusline-metrics.js
+```
+
+Controles:
+
+| Tecla | Acción |
+|:-----:|--------|
+| `↑` / `↓` | Mover el cursor |
+| `espacio` | Marcar/desmarcar la métrica |
+| `a` | Seleccionar todas |
+| `n` | Deseleccionar todas |
+| `enter` | Guardar e instalar |
+| `q` / `esc` | Cancelar sin cambios |
+
+Al guardar, regenera `ccstatusline-settings.json` con solo las métricas marcadas y lo
+instala en `~/.config/ccstatusline/settings.json` (respaldando tu config previa). Solo
+reinicia Claude Code para verlo.
+
+También funciona **sin abrir el menú**, ideal para scripts:
+
+```bash
+./ccstatusline-metrics.js --list                         # ver métricas y su estado
+./ccstatusline-metrics.js --set dir,model,week,git       # dejar activas solo esas
+./ccstatusline-metrics.js --all                          # activar todas
+./ccstatusline-metrics.js --none                         # desactivar todas
+```
+
+> 💡 El menú interactivo necesita una terminal real (TTY). Si lo corres desde dentro del
+> chat de Claude Code fallará; ábrelo en tu terminal del sistema o usa los flags de arriba.
+
+### 🎨 Personalización avanzada
+
+Para cambiar colores, orden, separadores o modo powerline, ccstatusline trae su propio
+editor interactivo:
 
 ```bash
 npx ccstatusline@latest
